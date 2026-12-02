@@ -81,8 +81,8 @@ public class NodePreferenceScoringRule extends ScoringRule {
      * <p>
      * Initialized with values a user configured.
      *
-     * @param nodesPreferenceScale
-     * @param projectPreferenceScale
+     * @param nodesPreferenceScale int
+     * @param projectPreferenceScale int
      */
     @DataBoundConstructor
     public NodePreferenceScoringRule(int nodesPreferenceScale, int projectPreferenceScale) {

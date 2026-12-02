@@ -140,8 +140,8 @@ public class NodeLoadScoringRule extends ScoringRule {
         /**
          * Verify the input scale.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FromValidation
          */
         @POST
         public FormValidation doCheckScale(@QueryParameter String value) {
@@ -152,8 +152,8 @@ public class NodeLoadScoringRule extends ScoringRule {
         /**
          * Verify the input scoreForIdleExecutor.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScoreForIdleExecutor(@QueryParameter String value) {
@@ -164,8 +164,8 @@ public class NodeLoadScoringRule extends ScoringRule {
         /**
          * Verify the input scoreForBusyExecutor.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScoreForBusyExecutor(@QueryParameter String value) {

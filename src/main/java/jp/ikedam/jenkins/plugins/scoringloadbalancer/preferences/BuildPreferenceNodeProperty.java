@@ -39,7 +39,7 @@ import org.kohsuke.stapler.verb.POST;
  * Holds configuration that how this node is preferred.
  */
 public class BuildPreferenceNodeProperty extends NodeProperty<Node> {
-    private int preference;
+    private final int preference;
 
     /**
      * Returns how this node is preferred.
@@ -57,7 +57,7 @@ public class BuildPreferenceNodeProperty extends NodeProperty<Node> {
      * <p>
      * Initialized with values a user configured.
      *
-     * @param preference
+     * @param preference int
      */
     @DataBoundConstructor
     public BuildPreferenceNodeProperty(int preference) {
@@ -85,8 +85,8 @@ public class BuildPreferenceNodeProperty extends NodeProperty<Node> {
         /**
          * Verify an input preference value.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return {@link FormValidation}
          */
         @POST
         public FormValidation doCheckPreference(@QueryParameter String value) {

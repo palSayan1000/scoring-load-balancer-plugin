@@ -40,6 +40,8 @@ import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.verb.POST;
 
+import static hudson.model.Label.parseExpression;
+
 /**
  * Holds the configuration that which nodes are preferred to use.
  * <p>
@@ -73,8 +75,8 @@ public class BuildPreference extends AbstractDescribableImpl<BuildPreference> {
      * <p>
      * Initialized with values a user configured.
      *
-     * @param labelExpression
-     * @param preference
+     * @param labelExpression String
+     * @param preference int
      */
     @DataBoundConstructor
     public BuildPreference(String labelExpression, int preference) {
@@ -103,8 +105,8 @@ public class BuildPreference extends AbstractDescribableImpl<BuildPreference> {
         /**
          * Autocomplete for LabelExpression.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return {@link AutoCompletionCandidates}
          */
         @POST
         public AutoCompletionCandidates doAutoCompleteLabelExpression(
@@ -118,7 +120,7 @@ public class BuildPreference extends AbstractDescribableImpl<BuildPreference> {
 
             AutoCompletionCandidates c = new AutoCompletionCandidates();
 
-            if (value == null || value.length() == 0) {
+            if (value == null || value.isEmpty()) {
                 return c;
             }
 
@@ -132,7 +134,7 @@ public class BuildPreference extends AbstractDescribableImpl<BuildPreference> {
                 currentValue = t.nextToken();
             }
 
-            if (currentValue == null || currentValue.length() == 0) {
+            if (currentValue == null || currentValue.isEmpty()) {
                 return c;
             }
 
@@ -155,7 +157,7 @@ public class BuildPreference extends AbstractDescribableImpl<BuildPreference> {
         /**
          * Verify the input label expression
          *
-         * @param value
+         * @param value String
          * @return FormValidation
          */
         @POST
@@ -168,7 +170,7 @@ public class BuildPreference extends AbstractDescribableImpl<BuildPreference> {
             }
 
             try {
-                Label l = LabelExpression.parseExpression(value);
+                Label l = parseExpression(value);
                 if (l.getNodes().isEmpty()) {
                     return FormValidation.warning(Messages.BuildPreference_labelExpression_empty());
                 }

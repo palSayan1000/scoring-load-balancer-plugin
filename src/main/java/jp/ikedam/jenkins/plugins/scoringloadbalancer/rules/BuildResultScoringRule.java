@@ -104,12 +104,12 @@ public class BuildResultScoringRule extends ScoringRule {
      * <p>
      * Initialized with values a user configured.
      *
-     * @param numberOfBuilds
-     * @param scale
-     * @param scaleAdjustForOlder
-     * @param scoreForSuccess
-     * @param scoreForUnstable
-     * @param scoreForFailure
+     * @param numberOfBuilds int
+     * @param scale int
+     * @param scaleAdjustForOlder int
+     * @param scoreForSuccess int
+     * @param scoreForUnstable int
+     * @param scoreForFailure int
      */
     @DataBoundConstructor
     public BuildResultScoringRule(
@@ -130,10 +130,10 @@ public class BuildResultScoringRule extends ScoringRule {
     /**
      * Scores the nodes depending on build results on those nodes.
      *
-     * @param task
-     * @param wc
-     * @param m
-     * @param nodesScore
+     * @param task Task
+     * @param wc WorkChunk
+     * @param m Mapping
+     * @param nodesScore NodeScore
      */
     @Override
     public boolean updateScores(Task task, WorkChunk wc, Mapping m, NodesScore nodesScore) {
@@ -194,8 +194,8 @@ public class BuildResultScoringRule extends ScoringRule {
         /**
          * Verify the input number of builds.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckNumberOfBuilds(@QueryParameter String value) {
@@ -218,8 +218,8 @@ public class BuildResultScoringRule extends ScoringRule {
         /**
          * Verify the input scale.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScale(@QueryParameter String value) {
@@ -230,8 +230,8 @@ public class BuildResultScoringRule extends ScoringRule {
         /**
          * Verify the input scaleAdjustForOlder.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScaleAdjustForOlder(@QueryParameter String value) {
@@ -242,8 +242,8 @@ public class BuildResultScoringRule extends ScoringRule {
         /**
          * Verify the input scoreForSuccess.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScoreForSuccess(@QueryParameter String value) {
@@ -254,8 +254,8 @@ public class BuildResultScoringRule extends ScoringRule {
         /**
          * Verify the input scoreForUnstable.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScoreForUnstable(@QueryParameter String value) {
@@ -266,8 +266,8 @@ public class BuildResultScoringRule extends ScoringRule {
         /**
          * Verify the input scoreForFailure.
          *
-         * @param value
-         * @return
+         * @param value String
+         * @return FormValidation
          */
         @POST
         public FormValidation doCheckScoreForFailure(@QueryParameter String value) {
